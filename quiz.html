@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizPrep | Practice Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        .navbar {
+            height: 70px;
+            background-color: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+        .logo span {
+            color: #3498db;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+        }
+
+        .nav-links .active {
+            color: #3498db;
+        }
+
+        .exit-btn {
+            border: 1px solid #bdc3c7;
+            padding: 6px 12px;
+            border-radius: 5px;
+        }
+        .quiz-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .quiz-title {
+            font-size: 24px;
+        }
+        .quiz-subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .timer-box {
+            background-color: #ffe8e8;
+            color: #d93025;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        .question-panel, .sidebar-panel {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        .q-number {
+            font-size: 13px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .question-panel h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .mcq-option.selected {
+            background-color: #d6eaf8;
+            border-color: #007bff;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f4f8;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .selected .option-letter {
+            background-color: #007bff;
+            color: white;
+        }
+        .sidebar-panel h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        .q-box {
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+        .q-box.answered {
+            background-color: #d6eaf8;
+            color: #004085;
+        }
+        .q-box.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-prev {
+            background-color: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .btn-next {
+            background-color: #007bff;
+            color: white;
+        }
+        @media(max-width: 800px) {
+            .quiz-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="logo" href="index.html">Quiz<span>Prep</span></a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a class="active" href="quiz.html">Practice</a>
+            <a class="exit-btn" href="index.html">Quit Quiz</a>
+        </div>
+    </nav>
+    <main class="quiz-container">
+        <header class="quiz-header">
+            <div>
+                <h1 class="quiz-title">Web Development Mock Interview</h1>
+                <div class="quiz-subtitle">HTML & CSS · 15 Questions · 15 mins</div>
+            </div>
+            <div class="timer-box">Time Left: 11:45</div>
+        </header>
+        <div class="quiz-grid">
+            <section>
+                <article class="question-panel">
+                    <div class="q-number">QUESTION 4 OF 15</div>
+                    <h2>Which HTML tag is used to create a hyperlink?</h2>
+                    <div class="mcq-option">
+                        <span class="option-letter">A</span>
+                        <span>&lt;link&gt;</span>
+                    </div>
+                    <div class="mcq-option selected">
+                        <span class="option-letter">B</span>
+                        <span>&lt;a&gt;</span>
+                    </div>
+                    <div class="mcq-option">
+                        <span class="option-letter">C</span>
+                        <span>&lt;href&gt;</span>
+                    </div>    
+                    <div class="mcq-option">
+                        <span class="option-letter">D</span>
+                        <span>&lt;hyper&gt;</span>
+                    </div>
+                </article>
+                <div class="button-group">
+                    <a class="action-btn btn-prev" href="#">&larr; Previous</a>
+                    <a class="action-btn btn-next" href="#">Save & Next &rarr;</a>
+                </div>
+            </section>
+            <aside class="sidebar-panel">
+                <h3>Question Status</h3>
+                <div class="question-grid">
+                    <div class="q-box answered">1</div>
+                    <div class="q-box answered">2</div>
+                    <div class="q-box answered">3</div>
+                    <div class="q-box active">4</div>
+                    <div class="q-box">5</div>
+                    <div class="q-box">6</div>
+                    <div class="q-box">7</div>
+                    <div class="q-box">8</div>
+                    <div class="q-box">9</div>
+                    <div class="q-box">10</div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
